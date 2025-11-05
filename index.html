@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complex Form Validation & DOM Manipulation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <button onclick="navigate('login')">Login</button>
+    <button onclick="navigate('register')">Register</button>
+  </nav>
+
+  <!-- LOGIN PAGE -->
+  <div id="login" class="page active">
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email" />
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p class="error" id="loginError"></p>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <div id="register" class="page">
+    <h2>Register</h2>
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" oninput="checkPasswordStrength()" />
+    <div class="strength-bar">
+      <div id="strengthFill" class="strength-fill"></div>
+    </div>
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" />
+    <p class="error" id="errorMsg"></p>
+    <button onclick="validateForm()">Register</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
